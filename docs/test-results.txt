@@ -1,0 +1,77 @@
+postgres: PostgreSQL 16.4 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+schema reset: qa_2593
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, initial schema: podcast_episode + content_risk_flags
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+No new upgrade operations detected.
+All checks passed!
+Success: no issues found in 7 source files
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /workspace/bounty-work/poc-2593
+configfile: pyproject.toml
+testpaths: tests
+plugins: asyncio-1.5.0, cov-7.1.0, hypothesis-6.170.28, anyio-4.16.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 48 items
+
+tests/test_adversarial.py::test_concurrent_import_is_idempotent PASSED   [  2%]
+tests/test_adversarial.py::test_duplicate_rows_inside_one_batch_are_skipped PASSED [  4%]
+tests/test_adversarial.py::test_batch_is_atomic_when_a_later_item_is_invalid PASSED [  6%]
+tests/test_adversarial.py::test_import_rejects_invalid_enum_and_range[mutation0-SOURCE_INVALID] PASSED [  8%]
+tests/test_adversarial.py::test_import_rejects_invalid_enum_and_range[mutation1-RISK_TYPE_INVALID] PASSED [ 10%]
+tests/test_adversarial.py::test_import_rejects_invalid_enum_and_range[mutation2-SEC_RANGE_INVALID] PASSED [ 12%]
+tests/test_adversarial.py::test_import_schema_validation[flag0] PASSED   [ 14%]
+tests/test_adversarial.py::test_import_schema_validation[flag1] PASSED   [ 16%]
+tests/test_adversarial.py::test_import_schema_validation[flag2] PASSED   [ 18%]
+tests/test_adversarial.py::test_import_schema_validation[flag3] PASSED   [ 20%]
+tests/test_adversarial.py::test_import_schema_validation[flag4] PASSED   [ 22%]
+tests/test_adversarial.py::test_empty_batch_is_rejected PASSED           [ 25%]
+tests/test_adversarial.py::test_unknown_episode_is_404[get] PASSED       [ 27%]
+tests/test_adversarial.py::test_unknown_episode_is_404[post] PASSED      [ 29%]
+tests/test_adversarial.py::test_gate_on_unknown_episode_is_404_not_a_pass PASSED [ 31%]
+tests/test_adversarial.py::test_soft_deleted_episode_is_hidden PASSED    [ 33%]
+tests/test_adversarial.py::test_tenant_mismatch_is_hidden_everywhere PASSED [ 35%]
+tests/test_adversarial.py::test_tenant_header_creates_isolated_episode PASSED [ 37%]
+tests/test_adversarial.py::test_patch_unknown_or_soft_deleted_flag_is_404 PASSED [ 39%]
+tests/test_adversarial.py::test_patch_invalid_status_and_bad_uuid PASSED [ 41%]
+tests/test_adversarial.py::test_false_positive_note_rules PASSED         [ 43%]
+tests/test_adversarial.py::test_overlong_note_is_422_not_500 PASSED      [ 45%]
+tests/test_adversarial.py::test_authorization_reference_survives_later_resolution PASSED [ 47%]
+tests/test_adversarial.py::test_resolution_metadata_and_reopen PASSED    [ 50%]
+tests/test_adversarial.py::test_soft_deleted_flag_is_excluded_from_list_gate_and_total PASSED [ 52%]
+tests/test_adversarial.py::test_list_filter_and_ordering PASSED          [ 54%]
+tests/test_adversarial.py::test_ai_flags_are_queued_open_and_never_removed_automatically PASSED [ 56%]
+tests/test_adversarial.py::test_no_money_fields_are_computed PASSED      [ 58%]
+tests/test_adversarial.py::test_payload_sizes_are_bounded PASSED         [ 60%]
+tests/test_adversarial.py::test_seconds_beyond_int32_are_422_not_500 PASSED [ 62%]
+tests/test_adversarial.py::test_whitespace_only_excerpt_is_rejected PASSED [ 64%]
+tests/test_adversarial.py::test_reimport_keeps_staff_resolution PASSED   [ 66%]
+tests/test_adversarial.py::test_healthz PASSED                           [ 68%]
+tests/test_adversarial.py::test_json_body_is_required PASSED             [ 70%]
+tests/test_adversarial.py::test_import_response_shape_is_stable PASSED   [ 72%]
+tests/test_privacy.py::test_samples_and_docs_contain_no_real_contact_details PASSED [ 75%]
+tests/test_privacy.py::test_samples_and_docs_contain_no_credentials PASSED [ 77%]
+tests/test_privacy.py::test_app_never_sends_anything_outbound PASSED     [ 79%]
+tests/test_privacy.py::test_enum_vocabularies_match_the_work_order PASSED [ 81%]
+tests/test_privacy.py::test_readme_states_data_handling_and_queue_only_rule PASSED [ 83%]
+tests/test_risk_flags.py::test_ac1_duplicate_import_keeps_record_count PASSED [ 85%]
+tests/test_risk_flags.py::test_ac1_partial_retry_only_adds_new_flags PASSED [ 87%]
+tests/test_risk_flags.py::test_ac2_authorized_without_authorization_returns_422 PASSED [ 89%]
+tests/test_risk_flags.py::test_ac3_open_flag_blocks_authorization_gate PASSED [ 91%]
+tests/test_risk_flags.py::test_ac4_samples_are_fictional_and_declared PASSED [ 93%]
+tests/test_risk_flags.py::test_samples_cover_every_risk_type_and_source PASSED [ 95%]
+tests/test_risk_flags.py::test_readme_documents_endpoints_and_run_steps PASSED [ 97%]
+tests/test_risk_flags.py::test_repository_contains_migration_docs_and_tests PASSED [100%]
+
+============================= 48 passed in 24.18s ==============================

@@ -1,0 +1,7 @@
+{
+  "flags": [
+    {"source": "ai", "risk_type": "third_party_info", "start_sec": 41, "end_sec": 58, "transcript_excerpt": "某公司（虚构）的张先生提到他们正在扩张。", "ai_confidence": 0.82},
+    {"source": "ai", "risk_type": "undisclosed_business_data", "start_sec": 72, "end_sec": 90, "transcript_excerpt": "某客户的内部报价数据。", "ai_confidence": 0.91},
+    {"source": "staff", "risk_type": "unauthorized_brand", "start_sec": 125, "end_sec": 140, "transcript_excerpt": "未授权的品牌联名方案。"}
+  ]
+}

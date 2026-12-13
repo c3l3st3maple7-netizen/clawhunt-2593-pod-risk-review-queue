@@ -1,0 +1,9 @@
+feat: content risk-flag review queue for podcast transcripts (S6-POD-009)
+
+- content_risk_flags model + Alembic migration (PG16), org/site soft-delete columns
+- idempotent batch import (partial unique index + INSERT ... ON CONFLICT DO NOTHING)
+- staff resolution PATCH: authorized needs authorization_id, false_positive needs note
+- authorization gate reads open count; tenant headers X-Org-Id / X-Site-Id / X-Staff-Id
+- 48 tests on real PostgreSQL 16.4 (concurrency, tenant isolation, 422/404, privacy)
+- fictional samples, README data-handling statement, CI workflow
+
